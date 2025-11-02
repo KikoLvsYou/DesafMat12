@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafios Matemáticos 12º Ano</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    padding: 20px;
+  }
+  h1 {
+    color: #333;
+  }
+  .card {
+    background-color: white;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.1);
+  }
+  input, button {
+    padding: 6px;
+    margin: 5px 0;
+  }
+  button {
+    cursor: pointer;
+  }
+  p.result {
+    font-weight: bold;
+    margin-top: 5px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Desafios Matemáticos 12º Ano</h1>
+
+<div class="card">
+  <h3>Sucessor e Antecessor</h3>
+  <input type="number" id="num1" placeholder="Digite um número">
+  <button onclick="mostrarSucessorAntecessor()">Calcular</button>
+  <p class="result" id="res1"></p>
+</div>
+
+<div class="card">
+  <h3>Área e Perímetro do Retângulo</h3>
+  <input type="number" id="base" placeholder="Base">
+  <input type="number" id="altura" placeholder="Altura">
+  <button onclick="calcRetangulo()">Calcular</button>
+  <p class="result" id="res2"></p>
+</div>
+
+<div class="card">
+  <h3>Idade em Dias e em Anos</h3>
+  <input type="number" id="idadeAnos" placeholder="Idade em anos">
+  <input type="number" id="idadeDias" placeholder="Idade em dias">
+  <button onclick="calcIdade()">Calcular</button>
+  <p class="result" id="res3"></p>
+</div>
+
+<div class="card">
+  <h3>Desconto de 10%</h3>
+  <input type="number" id="produto" placeholder="Valor do produto">
+  <button onclick="desconto10()">Calcular</button>
+  <p class="result" id="res4"></p>
+</div>
+
+<div class="card">
+  <h3>Metade, Dobro, Quadrado e Cubo</h3>
+  <input type="number" id="num2" placeholder="Digite um número">
+  <button onclick="calcValores()">Calcular</button>
+  <p class="result" id="res5"></p>
+</div>
+
+<div class="card">
+  <h3>Área e Perímetro do Círculo</h3>
+  <input type="number" id="raio" placeholder="Raio do círculo">
+  <button onclick="calcCirculo()">Calcular</button>
+  <p class="result" id="res6"></p>
+</div>
+
+<script>
+function mostrarSucessorAntecessor() {
+  let n = parseInt(document.getElementById('num1').value);
+  let succ = n + 1;
+  let pred = n - 1;
+  document.getElementById('res1').textContent = 
+    "O sucessor de " + n + " é " + succ + " e o antecessor é " + pred + ".";
+}
+
+function calcRetangulo() {
+  let b = parseFloat(document.getElementById('base').value);
+  let h = parseFloat(document.getElementById('altura').value);
+  let area = b * h;
+  let perimetro = 2 * (b + h);
+  document.getElementById('res2').textContent = 
+    "Área: " + area + " | Perímetro: " + perimetro;
+}
+
+function calcIdade() {
+  let anos = parseInt(document.getElementById('idadeAnos').value);
+  let dias = parseInt(document.getElementById('idadeDias').value);
+  let res = "";
+  if (!isNaN(anos)) {
+    res += "Idade em dias: " + (anos * 365);
+  }
+  if (!isNaN(dias)) {
+    if (res) res += " | ";
+    res += "Idade em anos: " + (dias / 365).toFixed(2);
+  }
+  document.getElementById('res3').textContent = res;
+}
+
+function desconto10() {
+  let valor = parseFloat(document.getElementById('produto').value);
+  let precoFinal = valor * 0.9;
+  document.getElementById('res4').textContent = 
+    "Valor original: " + valor + " | Valor com 10% de desconto: " + precoFinal.toFixed(2);
+}
+
+function calcValores() {
+  let n = parseFloat(document.getElementById('num2').value);
+  let metade = n / 2;
+  let dobro = n * 2;
+  let quadrado = n ** 2;
+  let cubo = n ** 3;
+  document.getElementById('res5').textContent = 
+    "Metade: " + metade + " | Dobro: " + dobro + 
+    " | Quadrado: " + quadrado + " | Cubo: " + cubo;
+}
+
+function calcCirculo() {
+  const PI = 3.1416;
+  let r = parseFloat(document.getElementById('raio').value);
+  let area = PI * r ** 2;
+  let perimetro = 2 * PI * r;
+  document.getElementById('res6').textContent = 
+    "Área: " + area.toFixed(2) + " | Perímetro: " + perimetro.toFixed(2);
+}
+</script>
+
+</body>
+</html>
